@@ -1,101 +1,196 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+import PublicLayout from "@/components/layout/PublicLayout";
+import HeroSection from "@/components/modules/HeroSection";
+import AnnouncementTicker from "@/components/modules/AnnouncementTicker";
+import StatsCounter from "@/components/modules/StatsCounter";
+import NoticeBoard from "@/components/modules/NoticeBoard";
+import ImageGallery from "@/components/modules/ImageGallery";
+import TestimonialCarousel from "@/components/modules/TestimonialCarousel";
+import RecruitersMarquee from "@/components/modules/RecruitersMarquee";
+import NewsCard from "@/components/ui/NewsCard";
+import EventCard from "@/components/ui/EventCard";
+
+import { newsData } from "@/lib/data/news";
+import { eventsData } from "@/lib/data/events";
+import { departmentsData } from "@/lib/data/departments";
+import { BookOpen, GraduationCap, Flame, Calendar, Award } from "lucide-react";
+import Link from "next/link";
+
+export default function Homepage() {
+  // Extract top 3 news and events
+  const recentNews = newsData.slice(0, 3);
+  const upcomingEvents = eventsData.slice(0, 3);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <PublicLayout>
+      {/* Scroll updates bulletins */}
+      <AnnouncementTicker />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Slider */}
+      <HeroSection />
+
+      {/* Stats counter */}
+      <StatsCounter />
+
+      {/* Academics Highlights */}
+      <section className="py-20 bg-slate-50 dark:bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs font-semibold text-primary dark:text-secondary uppercase tracking-widest block mb-2">
+              BHU Academics
+            </span>
+            <h2 className="font-serif font-black text-3xl md:text-4xl text-slate-800 dark:text-white leading-tight">
+              Fields of Intellectual Pursuits
+            </h2>
+            <div className="h-1 w-12 bg-primary dark:bg-secondary mx-auto mt-4" />
+            <p className="text-xs md:text-sm text-slate-500 mt-4 leading-relaxed">
+              Explore our historic faculties, advanced learning environments, and customized research frameworks.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Institute of Agricultural Sciences",
+                desc: "Conducting climate-resilient crop research, organic soil customization, and agrometeorology studies.",
+                slug: "agronomy",
+                icon: Flame
+              },
+              {
+                title: "Institute of Medical Sciences",
+                desc: "Outstanding clinical education and tertiary care wings providing medical, surgical, and Ayurvedic learning.",
+                slug: "medicine",
+                icon: Award
+              },
+              {
+                title: "Institute of Technology (IIT)",
+                desc: "Pioneering technology pedagogy, advanced computation labs, VLSI engineering, and patent support structures.",
+                slug: "computer-science-engineering",
+                icon: GraduationCap
+              }
+            ].map((inst, i) => {
+              const Icon = inst.icon;
+              return (
+                <div 
+                  key={i} 
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="bg-primary/5 dark:bg-secondary/5 h-12 w-12 rounded-xl flex items-center justify-center text-primary dark:text-secondary mb-6 group-hover:scale-105 transition-transform">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-serif font-bold text-lg text-slate-850 dark:text-white mb-3 leading-snug group-hover:text-primary dark:group-hover:text-secondary transition-colors">
+                      {inst.title}
+                    </h3>
+                    <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
+                      {inst.desc}
+                    </p>
+                  </div>
+                  <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <Link 
+                      href={`/academics/departments/${inst.slug}`}
+                      className="text-xs font-bold text-primary dark:text-secondary hover:underline inline-flex items-center gap-1.5"
+                    >
+                      View Department →
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* News, Notices, and Bulletins */}
+      <section className="py-20 bg-white dark:bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            
+            {/* News Grid Column (takes 2 cols) */}
+            <div className="lg:col-span-2 space-y-8">
+              <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-4">
+                <h2 className="font-serif font-bold text-2xl text-slate-850 dark:text-white">Campus News</h2>
+                <Link href="/news" className="text-xs font-bold text-primary dark:text-secondary hover:underline">
+                  View All News →
+                </Link>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {recentNews.slice(0, 2).map((art) => (
+                  <NewsCard key={art.slug} article={art} />
+                ))}
+              </div>
+            </div>
+
+            {/* Notice Board Column (takes 1 col) */}
+            <div className="lg:col-span-1">
+              <NoticeBoard />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Events Board */}
+      <section className="py-20 bg-slate-50 dark:bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
+            <h2 className="font-serif font-bold text-2xl text-slate-850 dark:text-white flex items-center gap-2">
+              <Calendar className="h-6 w-6 text-primary dark:text-secondary animate-pulse" /> Upcoming Events
+            </h2>
+            <Link href="/events" className="text-xs font-bold text-primary dark:text-secondary hover:underline">
+              Full Calendar →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {upcomingEvents.map((event) => (
+              <EventCard key={event.slug} event={event} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Campus Virtual Tour / Image Gallery */}
+      <section className="py-20 bg-white dark:bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs font-semibold text-primary dark:text-secondary uppercase tracking-widest block mb-2">
+              Visual Campus
+            </span>
+            <h2 className="font-serif font-black text-3xl md:text-4xl text-slate-850 dark:text-white leading-tight">
+              Life inside Banaras Hindu University
+            </h2>
+            <div className="h-1 w-12 bg-primary dark:bg-secondary mx-auto mt-4" />
+          </div>
+
+          <ImageGallery />
+        </div>
+      </section>
+
+      {/* Recruiters strip */}
+      <section className="bg-slate-50 dark:bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-6">Our Alumni Work At Leading Organizations Globally</p>
+          <RecruitersMarquee />
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-850">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs font-semibold text-primary dark:text-secondary uppercase tracking-widest block mb-2">
+              Testimonials
+            </span>
+            <h2 className="font-serif font-black text-3xl text-slate-850 dark:text-white">
+              What Scholars Say
+            </h2>
+          </div>
+          <TestimonialCarousel />
+        </div>
+      </section>
+    </PublicLayout>
   );
 }

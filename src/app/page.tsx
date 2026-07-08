@@ -25,9 +25,6 @@ export default function Homepage() {
 
   return (
     <PublicLayout>
-      {/* Scroll updates bulletins */}
-      <AnnouncementTicker />
-
       {/* Hero Slider */}
       <HeroSection />
 
